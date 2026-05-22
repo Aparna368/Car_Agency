@@ -305,19 +305,6 @@ npm run preview
 
 ---
 
-# 📸 Screenshots
-
-Add project screenshots here.
-
-Example:
-
-```md
-![Home Page](./screenshots/home.png)
-![Dashboard](./screenshots/dashboard.png)
-```
-
----
-
 # 🌟 Future Improvements
 
 - Payment Gateway Integration
@@ -352,12 +339,6 @@ Contributions are welcome.
 3. Commit changes
 4. Push to branch
 5. Open Pull Request
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
 
 ---
 
