@@ -303,18 +303,6 @@ Preview production build:
 npm run preview
 ```
 
----
-
-# 📸 Screenshots
-
-Add project screenshots here.
-
-Example:
-
-```md
-![Home Page](./screenshots/home.png)
-![Dashboard](./screenshots/dashboard.png)
-```
 
 ---
 
