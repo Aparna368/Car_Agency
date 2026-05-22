@@ -60,7 +60,7 @@ car_rental/
 └── README.md
 🚀 Installation & Setup Guide
 1️⃣ Clone Repository
-git clone https://github.com/your-username/car_rental.git
+git clone https://github.com/Aparna368/Car_Agency/
 cd car_rental
 2️⃣ Backend Setup (PHP + XAMPP)
 Move Project Folder
@@ -130,13 +130,14 @@ npm run dev
 Frontend runs on:
 
 http://localhost:5173
-🔗 API Endpoints
-Endpoint	Method	Description
-/cars.php	GET	Fetch all cars
-/login.php	POST	User login
-/register.php	POST	User registration
-/bookings.php	POST	Create booking
-/auth.php	GET	Authentication check
+| Endpoint        | Method | Description          |
+| --------------- | ------ | -------------------- |
+| `/cars.php`     | GET    | Fetch all cars       |
+| `/login.php`    | POST   | User login           |
+| `/register.php` | POST   | User registration    |
+| `/bookings.php` | POST   | Create booking       |
+| `/auth.php`     | GET    | Authentication check |
+
 🌐 CORS Configuration
 
 Since the frontend and backend run on different ports during development, CORS headers are required.
