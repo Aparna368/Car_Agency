@@ -1,38 +1,89 @@
-🚗 Car Rental Management System
+# 🚗 Car Agency Rental System
 
-A full-stack Car Rental Web Application built using React + TypeScript (Frontend) and PHP + MySQL (Backend).
-This project allows users to browse rental cars, book vehicles, and manage authentication securely with a modern responsive interface.
+A full-stack Car Rental Management System built using React + TypeScript for the frontend and Core PHP + MySQL for the backend.
 
-✨ Features
-👤 User Features
-User Registration & Login
-Browse Available Cars
-View Car Details
-Book Rental Cars
-Responsive User Interface
-Authentication & Session Handling
-🏢 Agency/Admin Features
-Manage Car Listings
-Booking Management
-Dashboard Access
-Role-Based Authentication
-⚙️ Backend Features
-PHP REST APIs
-MySQL Database Integration
-Secure Authentication Flow
-Modular Backend Structure
-JSON API Responses
-🛠️ Tech Stack
-Frontend
-⚛️ React
-🟦 TypeScript
-⚡ Vite
-🎨 CSS
-Backend
-🐘 PHP
-🗄️ MySQL
-🌐 Apache (XAMPP)
-📁 Project Structure
+This project was developed as part of the Associate SDE (Web) assignment and simulates a real-world car rental platform with two types of users:
+
+- Customers
+- Car Rental Agencies
+
+The application allows agencies to manage cars and customers to rent available vehicles through a clean and responsive interface.
+
+---
+
+# 🔗 GitHub Repository
+
+Repository Link:
+
+https://github.com/Aparna368/Car_Agency
+
+---
+
+# ✨ Features
+
+## 👤 Customer Features
+
+- Customer Registration & Login
+- Browse Available Cars
+- View Car Details
+- Rent Available Cars
+- Select Rental Days
+- Select Start Date
+- Authentication-based Booking Access
+
+---
+
+## 🏢 Car Agency Features
+
+- Agency Registration & Login
+- Add New Cars
+- Edit Car Details
+- View Booked Cars
+- View Customers Who Booked Their Cars
+- Protected Agency Dashboard
+
+---
+
+## 🚘 Car Details Managed
+
+- Vehicle Model
+- Vehicle Number
+- Seating Capacity
+- Rent Per Day
+
+---
+
+# ⚙️ Core Functionalities
+
+- Cars visible to all users
+- Only agencies can add/edit cars
+- Only customers can rent cars
+- Agencies cannot rent vehicles
+- Agencies can only view bookings related to their own cars
+- Separate authentication system for agencies & customers
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+
+- ReactJS
+- TypeScript
+- Vite
+- CSS
+
+## Backend
+
+- Core PHP
+- MySQL
+- Apache (XAMPP)
+
+---
+
+# 📁 Project Structure
+
+```bash
 car_rental/
 │
 ├── backend/
@@ -58,47 +109,85 @@ car_rental/
 │   └── vite.config.ts
 │
 └── README.md
-🚀 Installation & Setup Guide
-1️⃣ Clone Repository
-git clone https://github.com/Aparna368/Car_Agency/
-cd car_rental
-2️⃣ Backend Setup (PHP + XAMPP)
-Move Project Folder
+```
 
-Place the complete project inside:
+---
 
+# 🚀 Installation & Setup Guide
+
+## 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/Aparna368/Car_Agency.git
+cd Car_Agency
+```
+
+---
+
+## 2️⃣ Move Project to XAMPP
+
+Place the project inside:
+
+```bash
 C:\xampp\htdocs\
+```
 
-Final structure:
+Final folder structure:
 
+```bash
 C:\xampp\htdocs\car_rental
-3️⃣ Start XAMPP Services
+```
+
+---
+
+## 3️⃣ Start XAMPP Services
 
 Open XAMPP Control Panel and start:
 
-✅ Apache
-✅ MySQL
-4️⃣ Create Database
+- Apache
+- MySQL
+
+---
+
+# 🗄️ Database Setup
+
+## Create Database
 
 Open:
 
+```bash
 http://localhost/phpmyadmin
+```
 
-Create a database named:
+Create database:
 
+```sql
 car_rental
+```
+
+---
+
+## Import SQL File
 
 Import:
 
+```bash
 backend/database.sql
-5️⃣ Database Configuration
+```
+
+---
+
+# ⚙️ Database Configuration
 
 File:
 
+```bash
 backend/config/database.php
+```
 
 Default configuration:
 
+```php
 <?php
 
 $host = "localhost";
@@ -107,43 +196,67 @@ $username = "root";
 $password = "";
 
 ?>
+```
 
 Update credentials only if your local MySQL configuration is different.
 
-6️⃣ Frontend Setup
+---
+
+# 🌐 Environment Variable Setup
 
 Go to frontend folder:
 
+```bash
 cd frontend
+```
 
 Install dependencies:
 
+```bash
 npm install
-7️⃣ Environment Variable Setup
+```
 
-Create a .env file inside frontend folder:
+Create a `.env` file inside frontend folder:
 
+```env
 VITE_API_BASE_URL=http://localhost/car_rental/backend/api
-8️⃣ Start Frontend
+```
+
+---
+
+# ▶️ Run Frontend
+
+```bash
 npm run dev
+```
 
 Frontend runs on:
 
+```bash
 http://localhost:5173
-| Endpoint        | Method | Description          |
-| --------------- | ------ | -------------------- |
-| `/cars.php`     | GET    | Fetch all cars       |
-| `/login.php`    | POST   | User login           |
-| `/register.php` | POST   | User registration    |
-| `/bookings.php` | POST   | Create booking       |
-| `/auth.php`     | GET    | Authentication check |
+```
 
-🌐 CORS Configuration
+---
 
-Since the frontend and backend run on different ports during development, CORS headers are required.
+# 🔗 API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/cars.php` | GET | Fetch available cars |
+| `/login.php` | POST | Login user |
+| `/register.php` | POST | Register customer/agency |
+| `/bookings.php` | POST | Book a car |
+| `/auth.php` | GET | Authentication validation |
+
+---
+
+# 🌐 CORS Configuration
+
+Since frontend and backend run on different ports during development, CORS headers are required.
 
 Example:
 
+```php
 <?php
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
@@ -154,74 +267,137 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 ?>
-📸 Screenshots
+```
+
+---
+
+# 🔒 Authentication & Authorization
+
+- Separate login systems for customers & agencies
+- Only agencies can manage cars
+- Only customers can rent cars
+- Protected routes implemented
+- Role-based access handling
+
+---
+
+# 🧪 Available Scripts
+
+## Frontend
+
+Run development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview production build:
+
+```bash
+npm run preview
+```
+
+---
+
+# 📸 Screenshots
 
 Add project screenshots here.
 
 Example:
 
+```md
 ![Home Page](./screenshots/home.png)
 ![Dashboard](./screenshots/dashboard.png)
-🔒 Authentication Flow
-User logs in using email/password
-Backend validates credentials
-Session/token is generated
-Protected routes become accessible
-🧪 Available Scripts
-Frontend
-npm run dev
+```
 
-Runs the development server.
+---
 
-npm run build
+# 🌟 Future Improvements
 
-Builds the app for production.
+- Payment Gateway Integration
+- Real-time Availability
+- Email Notifications
+- Admin Dashboard
+- Car Image Upload
+- Search & Filters
+- Booking History
 
-npm run preview
+---
 
-Preview production build locally.
+# 🧠 Evaluation Focus
 
-🌟 Future Improvements
-Payment Gateway Integration
-Real-time Car Availability
-Email Notifications
-Admin Analytics Dashboard
-Image Upload Support
-Advanced Search & Filters
-Booking History
-🤝 Contributing
+This project focuses on:
+
+- Clean UI Design
+- Proper Database Architecture
+- Modular Code Structure
+- Readable Naming Conventions
+- Authentication & Authorization
+- Role-based Access Control
+
+---
+
+# 🤝 Contributing
 
 Contributions are welcome.
 
-Fork the repository
-Create your feature branch
-Commit your changes
-Push to your branch
-Open a Pull Request
-📄 License
+1. Fork repository
+2. Create feature branch
+3. Commit changes
+4. Push to branch
+5. Open Pull Request
+
+---
+
+# 📄 License
 
 This project is licensed under the MIT License.
 
-👩‍💻 Author
-Aparna Tiwari
-Full Stack Developer
-Passionate about Web Development & Scalable Applications
-⭐ Support
+---
+
+# 👩‍💻 Author
+
+### Aparna Tiwari
+
+- Full Stack Developer
+- Passionate about Web Development & Scalable Applications
+
+GitHub:
+https://github.com/Aparna368
+
+---
+
+# 💡 Notes
+
+- This project was created for assessment and learning purposes.
+- Ensure Apache & MySQL are running before testing APIs.
+- Update `.env` configuration if your folder name differs from `car_rental`.
+
+---
+
+# ⭐ Support
 
 If you liked this project:
 
-⭐ Star the repository
-🍴 Fork the project
-📢 Share with others
-💡 Notes
-This project was developed for learning and assessment purposes.
-Make sure XAMPP Apache & MySQL services are running before testing APIs.
-Update .env configuration if your folder name differs from car_rental.
-✅ Quick Start Summary
-# Clone Project
-git clone <repo-url>
+- Star the repository
+- Fork the project
+- Share with others
 
-# Move project to htdocs
+---
+
+# ✅ Quick Start Summary
+
+```bash
+# Clone Project
+git clone https://github.com/Aparna368/Car_Agency.git
+
+# Move to XAMPP htdocs
 C:\xampp\htdocs\car_rental
 
 # Start Apache & MySQL
@@ -232,8 +408,9 @@ C:\xampp\htdocs\car_rental
 cd frontend
 npm install
 
-# Create .env
+# Create .env file
 VITE_API_BASE_URL=http://localhost/car_rental/backend/api
 
 # Run frontend
 npm run dev
+```
